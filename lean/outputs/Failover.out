@@ -1,0 +1,55 @@
+❌ Violation: safety_failure (violates: no_stale_write)
+  Theory:
+    plan = noFence
+  State 0 (via init):
+    believes = []
+    current = 0
+    epochOf = [[0, 0], [1, 0]]
+    stale_write = false
+    storageEpoch = 0
+  State 1 (via promote(n=1)):
+    believes = [1]
+    current = 1
+    epochOf = [[0, 0], [1, 1]]
+    stale_write = false
+    storageEpoch = 0
+  State 2 (via promote(n=0)):
+    believes = [0, 1]
+    current = 2
+    epochOf = [[0, 2], [1, 1]]
+    stale_write = false
+    storageEpoch = 0
+  State 3 (via write(n=1)):
+    believes = [0, 1]
+    current = 2
+    epochOf = [[0, 2], [1, 1]]
+    stale_write = true
+    storageEpoch = 0
+❌ Violation: safety_failure (violates: no_stale_write)
+  Theory:
+    plan = fenceOnWrite
+  State 0 (via init):
+    believes = []
+    current = 0
+    epochOf = [[0, 0], [1, 0]]
+    stale_write = false
+    storageEpoch = 0
+  State 1 (via promote(n=1)):
+    believes = [1]
+    current = 1
+    epochOf = [[0, 0], [1, 1]]
+    stale_write = false
+    storageEpoch = 0
+  State 2 (via promote(n=0)):
+    believes = [0, 1]
+    current = 2
+    epochOf = [[0, 2], [1, 1]]
+    stale_write = false
+    storageEpoch = 0
+  State 3 (via write(n=1)):
+    believes = [0, 1]
+    current = 2
+    epochOf = [[0, 2], [1, 1]]
+    stale_write = true
+    storageEpoch = 1
+✅ No violation (explored 9 states)

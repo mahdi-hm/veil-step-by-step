@@ -1,0 +1,81 @@
+✅ Satisfying trace found
+  Instantiation:
+    rm = Fin 1
+    rmState = rmState_IndT
+    tmState = tmState_IndT
+  State 0 (via init):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working]]
+    tm = init
+    tmPrepared = []
+  State 1 (via rmPrepare(r=0)):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = [0]
+    rs = [[0, prepared]]
+    tm = init
+    tmPrepared = []
+  State 2 (via tmRcvPrepared(r=0)):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = [0]
+    rs = [[0, prepared]]
+    tm = init
+    tmPrepared = [0]
+  State 3 (via tmCommit):
+    msgAbort = false
+    msgCommit = true
+    msgPrepared = [0]
+    rs = [[0, prepared]]
+    tm = tmCommitted
+    tmPrepared = [0]
+  State 4 (via rmRcvCommit(r=0)):
+    msgAbort = false
+    msgCommit = true
+    msgPrepared = [0]
+    rs = [[0, committed]]
+    tm = tmCommitted
+    tmPrepared = [0]
+✅ Satisfying trace found
+  Instantiation:
+    rm = Fin 1
+    rmState = rmState_IndT
+    tmState = tmState_IndT
+  State 0 (via init):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working]]
+    tm = init
+    tmPrepared = []
+  State 1 (via tmAbort):
+    msgAbort = true
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working]]
+    tm = tmAborted
+    tmPrepared = []
+  State 2 (via rmRcvAbort(r=0)):
+    msgAbort = true
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, aborted]]
+    tm = tmAborted
+    tmPrepared = []
+❌ Violation: safety_failure (violates: aborted_needs_msg)
+  State 0 (via init):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working], [1, working], [2, working]]
+    tm = init
+    tmPrepared = []
+  State 1 (via rmChooseToAbort(r=2)):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working], [1, working], [2, aborted]]
+    tm = init
+    tmPrepared = []

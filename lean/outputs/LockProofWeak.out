@@ -1,0 +1,28 @@
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  mutex ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  release
+    doesNotThrow ... ✅
+    mutex ... ✅
+  acquire
+    doesNotThrow ... ✅
+    mutex ... ❌
+      Counterexample (WP):
+        Theory:
+
+        Pre-state:
+          free = true
+          holds = [1]
+        Action: acquire(c=0)
+      Counterexample (TR):
+        Theory:
+
+        Pre-state:
+          free = true
+          holds = [0]
+        Action: acquire(c=1)
+        Post-state:
+          free = false
+          holds = [0, 1]
+lean/VeilBook/LockProofWeak.lean:38:0: warning: Trusting SMT solver for 2 goals. `set_option veil.smt.trust false` to enable proof reconstruction.

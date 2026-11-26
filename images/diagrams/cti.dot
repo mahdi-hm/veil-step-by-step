@@ -1,0 +1,13 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; pad=0.3; compound=true; nodesep=0.35;
+  node [fontname="Helvetica", fontsize=17, shape=box, style="rounded,filled", penwidth=2.2, color="#1D4E89", fillcolor="#DCE8F5", fontcolor="#111111"];
+  edge [fontname="Helvetica", fontsize=15, penwidth=2.2, color="#222222"];
+  subgraph cluster_inv { label="States where the invariant holds"; fontname="Helvetica-Bold"; fontsize=18; fontcolor="#00695C"; color="#00695C"; penwidth=2.5; style="rounded";
+    subgraph cluster_reach { label="Reachable states"; fontname="Helvetica-Bold"; fontsize=17; fontcolor="#1D4E89"; color="#1D4E89"; style="rounded,filled"; fillcolor="#EEF4FB";
+      r1 [label="init"]; r2 [label="…"]; r1 -> r2;
+    }
+    cti [label="CTI pre-state\n(not reachable,\nbut the invariant\nallows it)", color="#B34700", fillcolor="#FBE3D0"];
+  }
+  badpost [label="post-state\nbreaks the rule", color="#B71C1C", fillcolor="#FBE3D0", fontcolor="#7F0000", style="rounded,filled,dashed"];
+  cti -> badpost [label=" one action", color="#B34700", fontcolor="#B34700"];
+}

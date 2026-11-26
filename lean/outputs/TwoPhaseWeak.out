@@ -1,0 +1,119 @@
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  consistent ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  tmAbort
+    doesNotThrow ... ✅
+    consistent ... ✅
+  rmRcvAbort
+    doesNotThrow ... ✅
+    consistent ... ❌
+      Counterexample (WP):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = false
+          msgPrepared = []
+          rs = [[0, committed], [1, committed]]
+          tm = init
+          tmPrepared = []
+        Action: rmRcvAbort(r=0)
+      Counterexample (TR):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, committed], [1, committed]]
+          tm = init
+          tmPrepared = [0, 1]
+        Action: rmRcvAbort(r=1)
+        Post-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, committed], [1, aborted]]
+          tm = init
+          tmPrepared = [0, 1]
+  tmRcvPrepared
+    doesNotThrow ... ✅
+    consistent ... ✅
+  rmRcvCommit
+    doesNotThrow ... ✅
+    consistent ... ❌
+      Counterexample (WP):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = false
+          msgCommit = true
+          msgPrepared = []
+          rs = [[0, aborted], [1, aborted]]
+          tm = init
+          tmPrepared = []
+        Action: rmRcvCommit(r=1)
+      Counterexample (TR):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, aborted], [1, aborted]]
+          tm = tmAborted
+          tmPrepared = [0, 1]
+        Action: rmRcvCommit(r=1)
+        Post-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, aborted], [1, committed]]
+          tm = tmAborted
+          tmPrepared = [0, 1]
+  rmChooseToAbort
+    doesNotThrow ... ✅
+    consistent ... ❌
+      Counterexample (WP):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = false
+          msgCommit = false
+          msgPrepared = []
+          rs = [[0, working], [1, committed]]
+          tm = init
+          tmPrepared = []
+        Action: rmChooseToAbort(r=0)
+      Counterexample (TR):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, working], [1, committed]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+        Action: rmChooseToAbort(r=0)
+        Post-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, aborted], [1, committed]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+  tmCommit
+    doesNotThrow ... ✅
+    consistent ... ✅
+  rmPrepare
+    doesNotThrow ... ✅
+    consistent ... ✅
+lean/VeilBook/TwoPhaseWeak.lean:85:0: warning: Trusting SMT solver for 5 goals. `set_option veil.smt.trust false` to enable proof reconstruction.

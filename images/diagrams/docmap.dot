@@ -1,0 +1,14 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; pad=0.2; nodesep=0.25; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=17, penwidth=2.2, margin="0.2,0.1", fontcolor="#111111"];
+  edge [penwidth=2, color="#222222", arrowsize=0.9];
+  subgraph cluster_doc { label="In the design doc"; fontname="Helvetica-Bold"; fontsize=18; color="#5B2C83"; fontcolor="#5B2C83"; penwidth=2.5; style=rounded;
+    node [color="#5B2C83", fillcolor="#EADCF5"];
+    d5 [label="Config, cluster size"]; d4 [label="\"must never\" /\n\"always\" sentences"]; d3 [label="Messages, RPCs,\ntimeouts, crashes"]; d2 [label="What each one\nremembers"]; d1 [label="Components, nodes"];
+  }
+  subgraph cluster_veil { label="In Veil"; fontname="Helvetica-Bold"; fontsize=18; color="#1D4E89"; fontcolor="#1D4E89"; penwidth=2.5; style=rounded;
+    node [color="#1D4E89", fillcolor="#DCE8F5", fontname="Courier-Bold"];
+    v5 [label="immutable /\nassumption"]; v4 [label="safety"]; v3 [label="action"]; v2 [label="individual\nrelation · function"]; v1 [label="type node"];
+  }
+  d1 -> v1; d2 -> v2; d3 -> v3; d4 -> v4; d5 -> v5;
+}

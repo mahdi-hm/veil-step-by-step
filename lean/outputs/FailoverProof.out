@@ -1,0 +1,21 @@
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  no_stale_write ... ✅
+  epoch_le_current ... ✅
+  storage_is_current ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  stepDown
+    doesNotThrow ... ✅
+    no_stale_write ... ✅
+    epoch_le_current ... ✅
+    storage_is_current ... ✅
+  write
+    doesNotThrow ... ✅
+    no_stale_write ... ✅
+    epoch_le_current ... ✅
+    storage_is_current ... ✅
+  promote
+    doesNotThrow ... ✅
+    no_stale_write ... ✅
+    epoch_le_current ... ✅
+    storage_is_current ... ✅

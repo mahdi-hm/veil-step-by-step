@@ -1,0 +1,13 @@
+❌ Violation: safety_failure (violates: mutex)
+  State 0 (via init):
+    free = true
+    holds = []
+  State 1 (via acquire(c=1)):
+    free = false
+    holds = [1]
+  State 2 (via release(c=0)):
+    free = true
+    holds = [1]
+  State 3 (via acquire(c=2)):
+    free = false
+    holds = [1, 2]

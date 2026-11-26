@@ -1,0 +1,1 @@
+lean/mistakes/NoGenSpec.lean:36:0: error: The specification of module NoGenSpec has not been finalized. Please call #gen_spec first!

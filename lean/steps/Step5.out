@@ -1,0 +1,128 @@
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  consistent ... ✅
+  committed_needs_msg ... ✅
+  commit_needs_all ... ✅
+  tm_heard_rm ... ✅
+  prepared_left_working ... ✅
+  commit_msg_iff_tm ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  tmAbort
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+  rmRcvAbort
+    doesNotThrow ... ✅
+    consistent ... ❌
+      Counterexample (WP):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, committed], [1, committed]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+        Action: rmRcvAbort(r=0)
+      Counterexample (TR):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, committed], [1, committed]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+        Action: rmRcvAbort(r=1)
+        Post-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, committed], [1, aborted]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+  tmRcvPrepared
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+  rmRcvCommit
+    doesNotThrow ... ✅
+    consistent ... ❌
+      Counterexample (WP):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = false
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, prepared], [1, aborted]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+        Action: rmRcvCommit(r=0)
+      Counterexample (TR):
+        Theory:
+          enum rmState = {aborted, committed, prepared, working}
+          enum tmState = {init, tmAborted, tmCommitted}
+        Pre-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, aborted], [1, prepared]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+        Action: rmRcvCommit(r=1)
+        Post-state:
+          msgAbort = true
+          msgCommit = true
+          msgPrepared = [0, 1]
+          rs = [[0, aborted], [1, committed]]
+          tm = tmCommitted
+          tmPrepared = [0, 1]
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+  rmChooseToAbort
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+  tmCommit
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+  rmPrepare
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+lean/steps/Step5.lean:93:0: warning: Trusting SMT solver for 46 goals. `set_option veil.smt.trust false` to enable proof reconstruction.

@@ -1,0 +1,2 @@
+lean/mistakes/LateState.lean:16:0: error: The state of module LateState has already been defined. It can no longer be changed!
+✅ No violation (explored 4 states)

@@ -1,0 +1,16 @@
+Counterexample found
+❌ Violation: safety_failure
+  Instantiation:
+    client = Fin 1
+  State 0 (via init):
+    free = true
+    holds = []
+  State 1 (via acquire(c=0)):
+    free = false
+    holds = [0]
+  State 2 (via release(c=0)):
+    free = true
+    holds = []
+  State 3 (via acquire(c=0)):
+    free = false
+    holds = [0]

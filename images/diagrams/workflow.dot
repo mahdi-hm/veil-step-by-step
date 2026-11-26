@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; pad=0.2; nodesep=0.4; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=20, penwidth=2.5, margin="0.3,0.15", color="#1D4E89", fillcolor="#DCE8F5", fontcolor="#111111"];
+  edge [fontname="Helvetica", fontsize=17, penwidth=2.2, color="#222222", fontcolor="#111111"];
+  doc   [label="1. Design doc\n(or your head)", color="#5B2C83", fillcolor="#EADCF5"];
+  model [label="2. Model\nstate · init · actions"];
+  rules [label="3. Rules\nsafety · invariant"];
+  mc    [label="4. #model_check\nsmall instance, every state", color="#00695C", fillcolor="#D5EFEA"];
+  prove [label="5. #check_invariants\nall sizes, SMT proof", color="#00695C", fillcolor="#D5EFEA"];
+  done  [label="Proved model", shape=box, style="rounded,filled,bold", color="#1D4E89", fillcolor="#1D4E89", fontcolor="white"];
+  doc -> model -> rules -> mc;
+  mc -> prove [label="  no violation"];
+  mc -> model [label="  trace = bug\n  fix model or rule", color="#B34700", fontcolor="#B34700", style=dashed, constraint=false];
+  prove -> done [label="  all ✓"];
+  prove -> rules [label="  CTI = add\n  helper invariant", color="#B34700", fontcolor="#B34700", style=dashed, constraint=false];
+}

@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=LR; bgcolor="white"; pad=0.2; nodesep=0.5; ranksep=0.8;
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=18, penwidth=2.5, color="#1D4E89", fillcolor="#DCE8F5", fontcolor="#111111", margin="0.25,0.12"];
+  edge [fontname="Helvetica", fontsize=16, penwidth=2.2, color="#222222"];
+  start [shape=circle, label="", width=0.25, style=filled, fillcolor="#111111", color="#111111"];
+  s0 [label="free = true\nholds = { }", color="#00695C", fillcolor="#D5EFEA"];
+  s1 [label="free = false\nholds = {c0}"];
+  s2 [label="free = false\nholds = {c1}"];
+  bad [label="free = false\nholds = {c0, c1}\n✗ breaks mutex\n(never reached)", color="#B71C1C", fillcolor="#FBE3D0", fontcolor="#7F0000", style="rounded,filled,dashed"];
+  start -> s0 [label=" init"];
+  s0 -> s1 [label="acquire(c0)"];
+  s0 -> s2 [label="acquire(c1)"];
+  s1 -> s0 [label="release(c0)"];
+  s2 -> s0 [label="release(c1)"];
+  s1 -> bad [style=invis];
+}

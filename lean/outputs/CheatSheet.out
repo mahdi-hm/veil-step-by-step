@@ -1,0 +1,10 @@
+✅ No violation (explored 16 states)
+✅ No violation (explored 16 states)
+✅ No violation in 20 traces
+Trace depths: 10x20
+Seed: 42
+The following set of actions must preserve the invariant and successfully terminate:
+  a
+    doesNotThrow ... ✅
+    k_small ... ✅
+lean/VeilBook/CheatSheet.lean:72:0: warning: Trusting SMT solver for 1 goal. `set_option veil.smt.trust false` to enable proof reconstruction.

@@ -1,0 +1,148 @@
+✅ Satisfying trace found
+  Instantiation:
+    rm = Fin 1
+    rmState = rmState_IndT
+    tmState = tmState_IndT
+  State 0 (via init):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working]]
+    tm = init
+    tmPrepared = []
+  State 1 (via rmPrepare(r=0)):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = [0]
+    rs = [[0, prepared]]
+    tm = init
+    tmPrepared = []
+  State 2 (via tmRcvPrepared(r=0)):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = [0]
+    rs = [[0, prepared]]
+    tm = init
+    tmPrepared = [0]
+  State 3 (via tmCommit):
+    msgAbort = false
+    msgCommit = true
+    msgPrepared = [0]
+    rs = [[0, prepared]]
+    tm = tmCommitted
+    tmPrepared = [0]
+  State 4 (via rmRcvCommit(r=0)):
+    msgAbort = false
+    msgCommit = true
+    msgPrepared = [0]
+    rs = [[0, committed]]
+    tm = tmCommitted
+    tmPrepared = [0]
+✅ Satisfying trace found
+  Instantiation:
+    rm = Fin 1
+    rmState = rmState_IndT
+    tmState = tmState_IndT
+  State 0 (via init):
+    msgAbort = false
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working]]
+    tm = init
+    tmPrepared = []
+  State 1 (via tmAbort):
+    msgAbort = true
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, working]]
+    tm = tmAborted
+    tmPrepared = []
+  State 2 (via rmRcvAbort(r=0)):
+    msgAbort = true
+    msgCommit = false
+    msgPrepared = []
+    rs = [[0, aborted]]
+    tm = tmAborted
+    tmPrepared = []
+✅ No violation (explored 288 states)
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  consistent ... ✅
+  committed_needs_msg ... ✅
+  commit_needs_all ... ✅
+  tm_heard_rm ... ✅
+  prepared_left_working ... ✅
+  commit_msg_iff_tm ... ✅
+  abort_msg_iff_tm ... ✅
+  prepared_abort_needs_msg ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  tmAbort
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅
+  rmRcvAbort
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅
+  tmRcvPrepared
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅
+  rmRcvCommit
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅
+  rmChooseToAbort
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅
+  tmCommit
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅
+  rmPrepare
+    doesNotThrow ... ✅
+    consistent ... ✅
+    committed_needs_msg ... ✅
+    commit_needs_all ... ✅
+    tm_heard_rm ... ✅
+    prepared_left_working ... ✅
+    commit_msg_iff_tm ... ✅
+    abort_msg_iff_tm ... ✅
+    prepared_abort_needs_msg ... ✅

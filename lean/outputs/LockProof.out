@@ -1,0 +1,26 @@
+✅ Satisfying trace found
+  Instantiation:
+    client = Fin 1
+  State 0 (via init):
+    free = true
+    holds = []
+  State 1 (via acquire(c=0)):
+    free = false
+    holds = [0]
+  State 2 (via release(c=0)):
+    free = true
+    holds = []
+✅ No violation (explored 4 states)
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  mutex ... ✅
+  held_not_free ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  release
+    doesNotThrow ... ✅
+    mutex ... ✅
+    held_not_free ... ✅
+  acquire
+    doesNotThrow ... ✅
+    mutex ... ✅
+    held_not_free ... ✅

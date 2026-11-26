@@ -1,0 +1,15 @@
+✅ No violation (explored 108 states)
+Initialization must establish the invariant:
+  doesNotThrow ... ✅
+  one_busy ... ✅
+  busy_if_r ... ✅
+The following set of actions must preserve the invariant and successfully terminate:
+  start
+    doesNotThrow ... ✅
+    one_busy ... ✅
+    busy_if_r ... ✅
+  finish
+    doesNotThrow ... ✅
+    one_busy ... ✅
+    busy_if_r ... ✅
+lean/VeilBook/Skeleton.lean:47:0: warning: Trusting SMT solver for 6 goals. `set_option veil.smt.trust false` to enable proof reconstruction.

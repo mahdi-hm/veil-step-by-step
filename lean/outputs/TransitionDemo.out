@@ -1,0 +1,6 @@
+lean/VeilBook/TransitionDemo.lean:37:0: warning: Explicit state model checking of transitions is SLOW!
+
+The current implementation enumerates all possible states and filters those satisfying the transition relation. Your specification has 1 transition: toggle
+
+Consider encoding transitions as imperative actions where possible.
+✅ No violation (explored 8 states)

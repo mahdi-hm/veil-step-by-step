@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE language>
+<!-- Small Lean 4 + Veil syntax for skylighting (pandoc). Made for this book. -->
+<language name="Lean" version="1" kateversion="5.0" section="Sources" extensions="*.lean" author="veil-manual" license="MIT">
+  <highlighting>
+    <list name="keywords">
+      <item>module</item><item>public</item><item>import</item><item>meta</item>
+      <item>veil</item><item>end</item><item>type</item><item>enum</item><item>param</item>
+      <item>individual</item><item>relation</item><item>function</item><item>immutable</item><item>mutable</item>
+      <item>ghost</item><item>theory</item><item>instantiate</item><item>open</item>
+      <item>after_init</item><item>action</item><item>procedure</item><item>transition</item>
+      <item>require</item><item>assume</item><item>assert</item><item>let</item><item>mut</item><item>pick</item>
+      <item>if</item><item>then</item><item>else</item><item>return</item>
+      <item>safety</item><item>invariant</item><item>trusted</item><item>assumption</item><item>termination</item>
+      <item>state_constraint</item><item>sat</item><item>unsat</item><item>trace</item><item>any</item><item>actions</item>
+      <item>set_option</item><item>theorem</item><item>def</item><item>structure</item><item>where</item><item>fun</item><item>by</item>
+    </list>
+    <list name="types">
+      <item>Bool</item><item>Nat</item><item>Fin</item><item>Prop</item><item>Type</item><item>true</item><item>false</item>
+    </list>
+    <contexts>
+      <context name="Normal" attribute="Normal Text" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="BlockComment" char="/" char1="-" beginRegion="c"/>
+        <Detect2Chars attribute="Comment" context="LineComment" char="-" char1="-"/>
+        <RegExpr attribute="Preprocessor" context="#stay" String="#[a-z_]+"/>
+        <RegExpr attribute="Attribute" context="#stay" String="\[[A-Za-z_][A-Za-z0-9_]*\]"/>
+        <keyword attribute="Keyword" context="#stay" String="keywords"/>
+        <keyword attribute="Data Type" context="#stay" String="types"/>
+        <DetectChar attribute="String" context="String" char="&quot;"/>
+        <Int attribute="Decimal" context="#stay"/>
+        <RegExpr attribute="Operator" context="#stay" String="[∀∃∧∨¬→↔≠≤≥←:=|*]+"/>
+      </context>
+      <context name="LineComment" attribute="Comment" lineEndContext="#pop"/>
+      <context name="BlockComment" attribute="Comment" lineEndContext="#stay">
+        <Detect2Chars attribute="Comment" context="#pop" char="-" char1="/" endRegion="c"/>
+      </context>
+      <context name="String" attribute="String" lineEndContext="#pop">
+        <DetectChar attribute="String" context="#pop" char="&quot;"/>
+      </context>
+    </contexts>
+    <itemDatas>
+      <itemData name="Normal Text" defStyleNum="dsNormal"/>
+      <itemData name="Keyword" defStyleNum="dsKeyword"/>
+      <itemData name="Data Type" defStyleNum="dsDataType"/>
+      <itemData name="Comment" defStyleNum="dsComment"/>
+      <itemData name="Preprocessor" defStyleNum="dsPreprocessor"/>
+      <itemData name="Attribute" defStyleNum="dsAttribute"/>
+      <itemData name="String" defStyleNum="dsString"/>
+      <itemData name="Decimal" defStyleNum="dsDecVal"/>
+      <itemData name="Operator" defStyleNum="dsOperator"/>
+    </itemDatas>
+  </highlighting>
+  <general>
+    <comments>
+      <comment name="singleLine" start="--"/>
+      <comment name="multiLine" start="/-" end="-/"/>
+    </comments>
+    <keywords casesensitive="1" additionalDeliminator="#[]"/>
+  </general>
+</language>
